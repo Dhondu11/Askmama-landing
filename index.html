@@ -1,464 +1,291 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AskMaMa — AI Smart-Kitchen & Food-Waste Platform</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        forest: {
-                            800: '#064e3b',
-                            900: '#022c22',
-                        },
-                        emerald: {
-                            600: '#059669',
-                            700: '#047857',
-                        },
-                        mint: {
-                            500: '#10b981',
-                            400: '#34d399',
-                            50: '#ecfdf5',
-                            100: '#d1fae5',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AskMaMa — AI Smart-Kitchen &amp; Food-Waste App for Canada</title>
+<meta name="description" content="AskMaMa tracks your fridge, freezer and pantry, warns you before food expires, and suggests recipes from what you already have. 682 recipes from 198 countries. Try the live demo.">
+<meta property="og:title" content="AskMaMa — Cook what you have. Waste less.">
+<meta property="og:description" content="Expiry alerts, recipes from what you already own, and a weekly meal plan on your budget. Private by design.">
+<meta property="og:image" content="assets/askmama-ad-poster.jpg">
+<meta name="theme-color" content="#10312D">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#10312D;--bg:#F4F9F6;--bg2:#EEF5F1;--surface:#FFFFFF;--muted:#4F6661;--line:#D2E1DB;--teal:#047466;--lime:#C9F96B;--mint:#E7F5EF;--hero:#10312D;--heroMuted:#9FC2B8;
+ --display:'Bricolage Grotesque',ui-rounded,system-ui,sans-serif;--body:'DM Sans',system-ui,-apple-system,sans-serif;--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,video,iframe{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,72px)}h2{font-size:clamp(32px,4vw,52px)}h3{font-size:22px;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.lead{font-size:19px;color:var(--muted);max-width:640px;margin-top:16px}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;border-radius:999px;padding:14px 24px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.primary{background:var(--lime);color:var(--ink)}.btn.dark{background:var(--ink);color:#fff}.btn.ghost{background:transparent;border:1.5px solid currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(244,249,246,.88);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:24px;text-decoration:none}
+.brand img{width:42px;height:42px;object-fit:contain}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;font-weight:500;color:var(--muted)}.nav ul a:hover{color:var(--ink)}
+.nav .btn{padding:10px 18px}
+@media (max-width:900px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+/* hero */
+.hero{background:var(--hero);color:#fff;overflow:hidden;padding:80px 0 0;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(700px 500px at 78% 40%,#0E5448,transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero .eyebrow{color:var(--lime)}.hero .lead{color:var(--heroMuted)}
+.hero h1{color:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.hero .btn.ghost{color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:36px;color:var(--heroMuted);font-size:15px}.stats b{display:block;color:#fff;font-family:var(--display);font-size:28px}
+.phones{position:relative;height:620px}
+.phones img{position:absolute;width:280px;border-radius:40px;border:10px solid #0A2420;box-shadow:0 40px 80px rgba(0,0,0,.4)}
+.phones .p1{left:6%;top:70px;transform:rotate(-6deg)}.phones .p2{left:42%;top:10px;transform:rotate(4deg);z-index:2}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.phones{height:520px}.phones img{width:230px}}
+.hero-foot{position:relative;margin-top:30px;height:60px;background:var(--bg);border-radius:60px 60px 0 0}
+/* video */
+.video{background:var(--bg)}
+.video .frame{margin-top:36px;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 30px 70px rgba(16,49,45,.25)}
+.video video{width:100%;aspect-ratio:16/9}
+.note{font-size:13.5px;color:var(--muted);margin-top:10px}
+/* features */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media (max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card .ico{width:48px;height:48px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:24px;margin-bottom:16px}
+.card p{color:var(--muted);margin-top:8px}
+.tag{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;background:var(--mint);color:var(--teal);border-radius:999px;padding:4px 12px}
+.tag.soon{background:#FDEBC8;color:#8A4B00}
+/* sneak peek */
+.peek{background:var(--bg2)}
+.peek .wrap{display:grid;grid-template-columns:420px 1fr;gap:56px;align-items:start}
+@media (max-width:980px){.peek .wrap{grid-template-columns:1fr}}
+.peek .wrap>div{min-width:0}
+@media (max-width:500px){.phones .p1{left:0}.phones .p2{left:30%}.device iframe{height:760px}}
+.device{width:410px;max-width:100%;margin:0 auto;border-radius:56px;background:#0C1F1D;padding:12px;box-shadow:0 30px 70px rgba(16,49,45,.3)}
+.device iframe{width:100%;height:820px;border:0;border-radius:44px;background:#EEF5F1}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;margin-top:28px}
+.gallery figure{margin:0;flex:none;width:210px;scroll-snap-align:start}
+.gallery img{border-radius:24px;border:6px solid #0C1F1D}
+.gallery figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center}
+.try{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px;counter-reset:s}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+.steps .card:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;margin-bottom:14px}
+/* custom */
+.custom{background:var(--hero);color:#fff}
+.custom .lead{color:var(--heroMuted)}.custom .eyebrow{color:var(--lime)}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+@media (max-width:900px){.themes{grid-template-columns:1fr 1fr}}
+.themes figure{margin:0}.themes img{border-radius:26px;border:8px solid #0A2420}
+.themes figcaption{margin-top:10px;color:var(--heroMuted);font-size:15px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 16px;font-size:15px}
+/* privacy */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.checks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks li:before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700;margin-top:1px}
+.duo{display:flex;gap:18px;justify-content:center}.duo img{width:48%;max-width:260px;border-radius:30px;border:8px solid #0C1F1D}
+/* pricing */
+.toggle{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:24px}
+.toggle button{border:0;background:none;font:600 15px var(--body);padding:8px 18px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.toggle button[aria-pressed=true]{background:var(--ink);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+@media (max-width:1000px){.plans{grid-template-columns:1fr 1fr}}@media (max-width:600px){.plans{grid-template-columns:1fr}}
+.plan{position:relative;display:flex;flex-direction:column}
+.plan.pop{border:2px solid var(--teal)}
+.plan .badge{position:absolute;top:-12px;left:22px;background:var(--lime);font-size:12px;font-weight:700;letter-spacing:.06em;border-radius:999px;padding:4px 12px}
+.price{font-family:var(--display);font-size:42px;font-weight:800;margin-top:10px}.price small{font:500 15px var(--body);color:var(--muted)}
+.save{font-size:13px;color:var(--teal);font-weight:700;min-height:20px}
+.plan ul{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:8px;font-size:15.5px}
+.plan li:before{content:"✓ ";color:var(--teal);font-weight:700}
+.plan .btn{margin-top:auto;justify-content:center}
+/* roadmap */
+.road{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}@media (max-width:800px){.road{grid-template-columns:1fr}}
+.road ul{margin:12px 0 0;padding-left:20px;color:var(--muted);display:grid;gap:6px}
+/* cta + footer */
+.final{background:var(--teal);color:#fff;text-align:center}
+.final .lead{color:#D7F0E9;margin:16px auto 0}.final .ctas{justify-content:center}
+footer{background:var(--hero);color:var(--heroMuted);padding:56px 0 34px;font-size:15px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}@media (max-width:800px){.fgrid{grid-template-columns:1fr 1fr}}
+footer h4{color:#fff;font-family:var(--display);font-size:17px;margin:0 0 10px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}footer a{text-decoration:none}footer a:hover{color:#fff}
+.legal{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;font-size:13px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-500 selection:text-white">
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><img src="assets/logo.png" alt="">AskMaMa</a>
+  <ul><li><a href="#features">Features</a></li><li><a href="#peek">Sneak peek</a></li><li><a href="#video">Video</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#pricing">Pricing</a></li></ul>
+  <a class="btn dark" href="#peek">Try the demo</a>
+</div></header>
 
-    <!-- Header / Navigation -->
-    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-emerald-600/20">
-                    <i class="fa-solid fa-leaf"></i>
-                </div>
-                <span class="text-2xl font-800 tracking-tight text-slate-900">Ask<span class="text-emerald-600">MaMa</span></span>
-            </div>
-            
-            <nav class="hidden md:flex items-center gap-8 font-medium text-slate-600">
-                <a href="#features" class="hover:text-emerald-600 transition">Features</a>
-                <a href="#how-it-works" class="hover:text-emerald-600 transition">How It Works</a>
-                <a href="#sustainability" class="hover:text-emerald-600 transition">Sustainability</a>
-                <a href="#pricing" class="hover:text-emerald-600 transition">Pricing</a>
-            </nav>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Sustainable today. Built for tomorrow.</p>
+      <h1>Turn what’s in your kitchen into your next affordable meal.</h1>
+      <p class="lead">AskMaMa is a Canadian smart-kitchen app. It tracks your fridge, freezer and pantry, warns you before food expires, and suggests recipes from what you already have, from 198 countries’ kitchens.</p>
+      <div class="ctas"><a class="btn primary" href="#peek">Try the live demo →</a><a class="btn ghost" href="#video">▶ Watch the 30-second ad</a></div>
+      <div class="stats"><span><b>682</b>recipes</span><span><b>198</b>countries</span><span><b>15%</b>less waste (our 6-month goal)</span><span><b>$0</b>to start</span></div>
+    </div>
+    <div class="phones" aria-label="AskMaMa app screens">
+      <img class="p1" src="assets/screens/recipes.jpg" alt="Recipes screen showing dishes you can cook now">
+      <img class="p2" src="assets/screens/home-alert.jpg" alt="Home screen with a notification that milk expires tomorrow">
+    </div>
+  </div>
+  <div class="hero-foot"></div>
+</section>
 
-            <div class="flex items-center gap-4">
-                <div class="hidden lg:flex items-center gap-2 text-xs font-semibold text-emerald-800 bg-mint-50 px-3 py-1.5 rounded-full border border-mint-100">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    EN / FR Bilingual • Canada
-                </div>
-                <a href="#download" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-5 py-2.5 rounded-xl transition shadow-lg shadow-slate-900/10 flex items-center gap-2">
-                    <i class="fa-solid fa-download text-sm"></i> Get App
-                </a>
-            </div>
-        </div>
-    </header>
+<section class="video" id="video"><div class="wrap">
+  <p class="eyebrow">Meet AskMaMa</p><h2>See it in 30 seconds</h2>
+  <div class="frame"><video controls playsinline preload="metadata" poster="assets/askmama-ad-poster.jpg" src="assets/askmama-ad.mp4" aria-label="AskMaMa video ad"></video></div>
+  <p class="note">Video made with AI from real screens of the AskMaMa app prototype.</p>
+</div></section>
 
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-gradient-to-b from-slate-900 via-forest-900 to-slate-900 text-white py-24 lg:py-32">
-        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        
-        <div class="max-w-7xl mx-auto px-6 relative z-10 grid lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-7 space-y-8">
-                <div class="inline-flex items-center gap-2 bg-emerald-500/10 text-mint-400 font-semibold px-4 py-2 rounded-full border border-emerald-500/20 text-sm">
-                    <i class="fa-solid fa-seedling"></i> Sustainable today. Built for tomorrow.
-                </div>
-                
-                <h1 class="text-4xl sm:text-6xl font-800 tracking-tight leading-[1.1]">
-                    Turn what’s in your kitchen into your next <span class="text-transparent bg-clip-text bg-gradient-to-r from-mint-400 to-emerald-400">affordable meal.</span>
-                </h1>
-                
-                <p class="text-lg sm:text-xl text-slate-300 max-w-2xl font-normal leading-relaxed">
-                    Canada's AI smart-kitchen platform. Track shared fridge & pantry inventory, get expiry alerts before food spoils, and cook 5–10 minute recipes using groceries you already own.
-                </p>
+<section id="features"><div class="wrap">
+  <p class="eyebrow">What it does</p><h2>Built for students, roommates and busy households</h2>
+  <p class="lead">Less forgotten food, lower grocery bills and less “what’s for dinner?” stress.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🧊</div><h3>Fridge, freezer &amp; pantry</h3><p>Every item with its expiry date, sorted by what to use first. Scan the date or type it in.</p><span class="tag">In the app now</span></div>
+    <div class="card"><div class="ico">🔔</div><h3>Expiry alerts</h3><p>Real phone notifications before food spoils, at the time you choose, each with a recipe that uses it up.</p><span class="tag">In the app now</span></div>
+    <div class="card"><div class="ico">🍲</div><h3>Recipes from what you have</h3><p>682 easy recipes from 198 countries, at least 10 for each of the top 50 countries Canadians immigrated from.</p><span class="tag">In the app now</span></div>
+    <div class="card"><div class="ico">🛒</div><h3>Weekly budget planner</h3><p>Seven dinners and one shopping list for your weekly budget, using what expires first.</p><span class="tag">In the app now</span></div>
+    <div class="card"><div class="ico">🔥</div><h3>Calorie tracking</h3><p>Log recipes or your own meals against a daily goal. Turn it off if you don’t want it.</p><span class="tag">In the app now</span></div>
+    <div class="card"><div class="ico">👨‍👩‍👧</div><h3>Shared household</h3><p>One kitchen for roommates and families, with shared lists and alerts.</p><span class="tag soon">Coming soon</span></div>
+  </div>
+</div></section>
 
-                <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                    <a href="#download" class="bg-mint-500 hover:bg-emerald-500 text-slate-950 font-bold px-8 py-4 rounded-2xl transition shadow-xl shadow-mint-500/20 flex items-center justify-center gap-3 text-lg">
-                        <i class="fa-brands fa-apple text-2xl"></i> App Store
-                    </a>
-                    <a href="#download" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold px-8 py-4 rounded-2xl transition flex items-center justify-center gap-3 text-lg">
-                        <i class="fa-brands fa-google-play text-2xl text-mint-400"></i> Google Play
-                    </a>
-                </div>
+<section class="peek" id="peek"><div class="wrap">
+  <div>
+    <div class="device"><iframe src="demo/index.html" title="AskMaMa live app demo" loading="lazy"></iframe></div>
+  </div>
+  <div>
+    <p class="eyebrow">Sneak peek</p><h2>Try the app right here</h2>
+    <p class="lead">This is the real app running in your browser with a demo kitchen. Tap around: cook a recipe, add an item, change the colours in Settings, or set your name and watch Home greet you.</p>
+    <div class="try"><a class="btn dark" href="demo/index.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+    <div class="gallery" aria-label="More app screens">
+      <figure><img src="assets/screens/pantry.jpg" alt="On hand screen"><figcaption>On hand</figcaption></figure>
+      <figure><img src="assets/screens/recipe.jpg" alt="Recipe with ingredients and steps"><figcaption>Recipe</figcaption></figure>
+      <figure><img src="assets/screens/plan.jpg" alt="Weekly plan"><figcaption>Weekly plan</figcaption></figure>
+      <figure><img src="assets/screens/settings.jpg" alt="Settings"><figcaption>Settings</figcaption></figure>
+      <figure><img src="assets/screens/appearance.jpg" alt="Appearance settings with colour schemes"><figcaption>Appearance</figcaption></figure>
+    </div>
+    <p class="note">Demo data resets when you reload. Grocery drawings and dish photos load from the internet.</p>
+  </div>
+</div></section>
 
-                <div class="flex items-center gap-6 pt-6 text-sm text-slate-400 border-t border-slate-800">
-                    <div><strong class="text-white">15%</strong> waste reduction target</div>
-                    <div>•</div>
-                    <div><strong class="text-white">Montreal</strong> green hosting</div>
-                    <div>•</div>
-                    <div><strong class="text-white">No new fridge</strong> required</div>
-                </div>
-            </div>
+<section id="how"><div class="wrap">
+  <p class="eyebrow">How it works</p><h2>How AskMaMa keeps your kitchen running</h2>
+  <div class="steps">
+    <div class="card"><h3>Capture groceries</h3><p>Scan the expiry date or type items in. Move your shopping list into your kitchen in one tap.</p></div>
+    <div class="card"><h3>Use food in time</h3><p>Alerts a few days before food expires, with a recipe to use it up.</p></div>
+    <div class="card"><h3>Cook &amp; plan</h3><p>Recipes from what you have, and a weekly plan that fits your budget.</p></div>
+    <div class="card"><h3>Come back next week</h3><p>Update your kitchen, re-plan, and keep the routine going.</p></div>
+  </div>
+</div></section>
 
-            <!-- Hero Mockup Graphic -->
-            <div class="lg:col-span-5 flex justify-center">
-                <div class="relative w-full max-w-md bg-slate-800/80 border border-slate-700/80 rounded-3xl p-6 shadow-2xl backdrop-blur-xl">
-                    <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-700">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-lg bg-mint-500 text-slate-950 flex items-center justify-center font-bold">
-                                <i class="fa-solid fa-kitchen-set"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-white text-sm">AskMaMa Smart Pantry</h3>
-                                <p class="text-xs text-slate-400">Shared Student Fridge • Active</p>
-                            </div>
-                        </div>
-                        <span class="bg-amber-500/10 text-amber-400 text-xs font-semibold px-2.5 py-1 rounded-full border border-amber-500/20">2 Expiring Soon</span>
-                    </div>
+<section class="custom" id="custom"><div class="wrap">
+  <p class="eyebrow">Make it yours</p><h2>Your colours. Your food rules.</h2>
+  <p class="lead">Five colour schemes, each in light or dark mode. Choose drawn pictures, photos or emoji for groceries, the Home sections you want, and your favourite cuisines.</p>
+  <div class="themes">
+    <figure><img src="assets/screens/home-green-dark.jpg" alt="AskMaMa Green, dark mode"><figcaption>AskMaMa Green · Dark</figcaption></figure>
+    <figure><img src="assets/screens/home-ocean-light.jpg" alt="Ocean Blue theme"><figcaption>Ocean Blue</figcaption></figure>
+    <figure><img src="assets/screens/home-sunset-light.jpg" alt="Sunset Orange theme"><figcaption>Sunset Orange</figcaption></figure>
+    <figure><img src="assets/screens/home-berry-light.jpg" alt="Berry Purple theme"><figcaption>Berry Purple</figcaption></figure>
+  </div>
+  <div class="chips" aria-label="Food filters"><span class="chip">Vegetarian</span><span class="chip">No pork</span><span class="chip">No beef</span><span class="chip">No shellfish</span><span class="chip">Dairy-free</span><span class="chip">Wheat-free</span><span class="chip">Peanut-free</span></div>
+  <p class="note" style="color:var(--heroMuted)">Food filters hide recipes with those ingredients everywhere in the app. Always read labels if you have an allergy.</p>
+</div></section>
 
-                    <!-- Mockup item cards -->
-                    <div class="space-y-3">
-                        <div class="bg-slate-900/90 rounded-2xl p-4 border border-rose-500/30 flex items-center justify-between">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center font-bold">🍅</div>
-                                <div>
-                                    <h4 class="font-semibold text-white text-sm">Organic Roma Tomatoes</h4>
-                                    <p class="text-xs text-rose-400 font-medium">Expires in 2 days — Use today!</p>
-                                </div>
-                            </div>
-                            <span class="text-xs bg-rose-500/20 text-rose-300 px-2 py-1 rounded-lg">Pantry #1</span>
-                        </div>
+<section id="privacy"><div class="wrap split">
+  <div>
+    <p class="eyebrow">Privacy &amp; trust</p><h2>Your data stays on your phone</h2>
+    <p class="lead">No ads, no selling data, no account required.</p>
+    <ul class="checks">
+      <li>Your kitchen, lists and calorie log are stored only on your phone</li>
+      <li>Face ID or passcode app lock</li>
+      <li>Export your data, or erase everything in two taps</li>
+      <li>One-tap data deletion request</li>
+      <li>Usage stats and crash reports are off unless you turn them on</li>
+      <li>Expiry dates and calories are clearly marked as estimates</li>
+    </ul>
+    <p class="note" style="margin-top:18px"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+  </div>
+  <div class="duo"><img src="assets/screens/privacy.jpg" alt="Privacy and security settings"><img src="assets/screens/data.jpg" alt="Your data screen with export and delete"></div>
+</div></section>
 
-                        <div class="bg-slate-900/90 rounded-2xl p-4 border border-emerald-500/30 flex items-center justify-between">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold">🥑</div>
-                                <div>
-                                    <h4 class="font-semibold text-white text-sm">Hass Avocados (x2)</h4>
-                                    <p class="text-xs text-emerald-400 font-medium">Fresh • Safe for 4 days</p>
-                                </div>
-                            </div>
-                            <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded-lg">Fresh</span>
-                        </div>
+<section id="sustainability" style="background:var(--bg2)"><div class="wrap">
+  <p class="eyebrow">Sustainability</p><h2>Sustainable by design. No new fridge required.</h2>
+  <div class="grid">
+    <div class="card"><div class="ico">📱</div><h3>Works on your phone</h3><p>No smart fridge or extra hardware. Your data is processed on the device, not in the cloud.</p><span class="tag">In the app now</span></div>
+    <div class="card"><div class="ico">💧</div><h3>Low-carbon hosting</h3><p>When cloud features arrive, we plan to host them in Montreal data centres powered by hydro electricity.</p><span class="tag soon">Planned</span></div>
+    <div class="card"><div class="ico">🌍</div><h3>Inclusive by default</h3><p>Recipes from 198 countries, manual entry, and an offline emoji mode for low-cost phones and data plans.</p><span class="tag">In the app now</span></div>
+  </div>
+</div></section>
 
-                        <div class="bg-slate-900/90 rounded-2xl p-4 border border-slate-700 flex items-center justify-between">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center font-bold">🧀</div>
-                                <div>
-                                    <h4 class="font-semibold text-white text-sm">Cheddar Block</h4>
-                                    <p class="text-xs text-slate-400">Expires in 8 days</p>
-                                </div>
-                            </div>
-                            <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded-lg">Fridge</span>
-                        </div>
-                    </div>
+<section id="pricing"><div class="wrap">
+  <p class="eyebrow">Pricing</p><h2>Simple pricing that fits student budgets</h2>
+  <p class="lead">Income or household size should never block access to the basics. Prices in CAD.</p>
+  <div class="toggle" role="group" aria-label="Billing period"><button aria-pressed="true" data-b="m">Monthly</button><button aria-pressed="false" data-b="y">Yearly</button></div>
+  <div class="plans">
+    <div class="card plan"><h3>Free</h3><p class="note">Always free. No card needed.</p><div class="price" data-m="$0" data-y="$0">$0 <small>forever</small></div><div class="save"></div>
+      <ul><li>Basic inventory</li><li>Expiry alerts</li><li>Standard recipes</li><li>English + French</li></ul><a class="btn ghost" href="#peek">Get started free</a></div>
+    <div class="card plan"><h3>Pro</h3><p class="note">For one cook who wants less waste.</p><div class="price" data-m="$5.99" data-y="$49.99">$5.99 <small>/month</small></div><div class="save" data-y="Save 30% · $4.17/month"></div>
+      <ul><li>Everything in Free</li><li>Receipt and barcode scan</li><li>Weekly budget meal planner</li><li>Monthly food-waste report in kg</li></ul><a class="btn dark" href="#peek">Choose Pro</a></div>
+    <div class="card plan pop"><span class="badge">MOST POPULAR</span><h3>Family</h3><p class="note">One kitchen, shared by the household.</p><div class="price" data-m="$7.99" data-y="$79.99">$7.99 <small>/month</small></div><div class="save" data-y="Save 17% · $6.67/month"></div>
+      <ul><li>Everything in Pro</li><li>Shared household inventory</li><li>Shared shopping lists</li><li>Weekly savings feedback</li></ul><a class="btn primary" href="#peek">Get Family</a></div>
+    <div class="card plan"><h3>Organizational</h3><p class="note">Universities, residences, organizations and municipalities.</p><div class="price" data-m="$14.99" data-y="$159.99">$14.99 <small>/month</small></div><div class="save" data-y="Save 11% · $13.33/month"></div>
+      <ul><li>Everything in Family</li><li>Member and group management</li><li>Impact reporting</li><li>Annual licences and partner pilots</li></ul><a class="btn ghost" href="mailto:support@askmama.ca?subject=AskMaMa%20partnership">Partner with us</a></div>
+  </div>
+  <p class="note">Paid plans are proposed and not on sale yet.</p>
+</div></section>
 
-                    <div class="mt-6 bg-emerald-600/20 border border-emerald-500/30 rounded-2xl p-4 flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <div class="text-emerald-400 text-lg"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                            <div>
-                                <p class="text-xs font-semibold text-white">AI Recipe Suggestion Ready</p>
-                                <p class="text-xs text-emerald-300">Tomato & Avocado Quick Toast (6 mins)</p>
-                            </div>
-                        </div>
-                        <i class="fa-solid fa-chevron-right text-xs text-emerald-400"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="roadmap" style="background:var(--bg2)"><div class="wrap">
+  <p class="eyebrow">Roadmap</p><h2>Where AskMaMa is today</h2>
+  <div class="road">
+    <div class="card"><h3>✅ Working in the iPhone prototype</h3><ul><li>Pantry with expiry dates and real notifications</li><li>682 recipes, weekly budget plan, calorie log</li><li>Settings: themes, dark mode, food filters, Home layout</li><li>Privacy controls, data export and deletion, Face ID lock</li></ul></div>
+    <div class="card"><h3>🛠️ Next</h3><ul><li>Real expiry-date and receipt reading (OCR)</li><li>Shared household kitchens and lists</li><li>French version and allergen tags</li><li>App Store and Google Play release</li></ul></div>
+  </div>
+</div></section>
 
-    <!-- Problems We Solve Section -->
-    <section id="features" class="py-24 max-w-7xl mx-auto px-6">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <span class="text-emerald-600 font-bold text-sm tracking-widest uppercase bg-mint-50 px-3 py-1 rounded-lg">The Problem & Solution</span>
-            <h2 class="text-3xl sm:text-4xl font-800 text-slate-900 mt-3">Built for students, roommates, and busy households</h2>
-            <p class="text-slate-600 text-lg mt-4">Say goodbye to forgotten groceries, wasted food dollars, and endless meal planning stress.</p>
-        </div>
+<section class="final"><div class="wrap">
+  <h2>Ready to waste less and save more?</h2>
+  <p class="lead">Try the live demo now. The app is coming to the App Store and Google Play.</p>
+  <div class="ctas"><a class="btn primary" href="#peek">Try the live demo</a><a class="btn ghost" href="#video">Watch the video</a></div>
+</div></section>
+</main>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <!-- Card 1 -->
-            <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl transition flex flex-col justify-between group">
-                <div>
-                    <div class="w-14 h-14 rounded-2xl bg-mint-50 text-emerald-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition">
-                        <i class="fa-solid fa-boxes-stacked"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">Shared Inventory</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Manage shared fridges, pantries, and freezers seamlessly with roommates or family members in real time.</p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-emerald-600">
-                    <i class="fa-solid fa-check"></i> Multi-user sync
-                </div>
-            </div>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="brand" href="#top" style="color:#fff"><img src="assets/logo.png" alt="">AskMaMa</a><p style="margin-top:12px">Cook what you have. Waste less. A Canadian smart-kitchen and food-waste app, in English with French coming.</p></div>
+    <div><h4>App</h4><ul><li><a href="#features">Features</a></li><li><a href="#peek">Live demo</a></li><li><a href="#custom">Customization</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+    <div><h4>Trust</h4><ul><li><a href="#privacy">Privacy &amp; data</a></li><li><a href="#sustainability">Sustainability</a></li><li><a href="#roadmap">Roadmap</a></li></ul></div>
+    <div><h4>Contact &amp; legal</h4><ul><li><a href="mailto:support@askmama.ca">support@askmama.ca</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="licences.html">Licences &amp; credits</a></li></ul></div>
+  </div>
+  <div class="legal">© 2026 AskMaMa, a student startup project made in Canada. Goals and prices are proposals for our business case, not results. Food photos from Wikipedia/Wikimedia Commons and grocery drawings from OpenMoji, under free licences.</div>
+</div></footer>
 
-            <!-- Card 2 -->
-            <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl transition flex flex-col justify-between group">
-                <div>
-                    <div class="w-14 h-14 rounded-2xl bg-mint-50 text-emerald-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition">
-                        <i class="fa-solid fa-bell-slash"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">Expiry Alerts</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Smart reminders flag ingredients before they spoil, helping you use items in time and cut down household waste.</p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-emerald-600">
-                    <i class="fa-solid fa-check"></i> Zero food spoilage
-                </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl transition flex flex-col justify-between group">
-                <div>
-                    <div class="w-14 h-14 rounded-2xl bg-mint-50 text-emerald-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition">
-                        <i class="fa-solid fa-utensils"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">5–10 Min Recipes</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Generate delicious, affordable meals instantly using food you already have at home without extra store runs.</p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-emerald-600">
-                    <i class="fa-solid fa-check"></i> Ingredient-first AI
-                </div>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl transition flex flex-col justify-between group">
-                <div>
-                    <div class="w-14 h-14 rounded-2xl bg-mint-50 text-emerald-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition">
-                        <i class="fa-solid fa-wallet"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">Smart Grocery Budget</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Build shopping lists only for missing items, track weekly spending, and save hundreds on household grocery bills.</p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-emerald-600">
-                    <i class="fa-solid fa-check"></i> Lower grocery costs
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- How It Works Routine -->
-    <section id="how-it-works" class="py-24 bg-slate-100 border-y border-slate-200">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-emerald-600 font-bold text-sm tracking-widest uppercase bg-white px-3 py-1 rounded-lg border border-slate-200">Weekly Routine</span>
-                <h2 class="text-3xl sm:text-4xl font-800 text-slate-900 mt-3">How AskMaMa keeps your kitchen running</h2>
-                <p class="text-slate-600 text-lg mt-4">A simple 4-step weekly routine designed for busy student lifestyles and households.</p>
-            </div>
-
-            <div class="grid md:grid-cols-4 gap-6">
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
-                    <div class="absolute -top-4 left-6 w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shadow-md">1</div>
-                    <div class="mt-2 mb-4 text-emerald-600 text-3xl"><i class="fa-solid fa-receipt"></i></div>
-                    <h3 class="font-bold text-slate-900 text-lg mb-2">Capture Groceries</h3>
-                    <p class="text-slate-600 text-sm">Scan receipts, barcodes, or use simple manual entry to log items.</p>
-                </div>
-
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
-                    <div class="absolute -top-4 left-6 w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shadow-md">2</div>
-                    <div class="mt-2 mb-4 text-emerald-600 text-3xl"><i class="fa-solid fa-bell"></i></div>
-                    <h3 class="font-bold text-slate-900 text-lg mb-2">Use Food in Time</h3>
-                    <p class="text-slate-600 text-sm">Receive proactive expiry alerts before ingredients go to waste.</p>
-                </div>
-
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
-                    <div class="absolute -top-4 left-6 w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shadow-md">3</div>
-                    <div class="mt-2 mb-4 text-emerald-600 text-3xl"><i class="fa-solid fa-plate-wheat"></i></div>
-                    <h3 class="font-bold text-slate-900 text-lg mb-2">Cook & Plan</h3>
-                    <p class="text-slate-600 text-sm">Get instant recipe suggestions from available food + budget updates.</p>
-                </div>
-
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
-                    <div class="absolute -top-4 left-6 w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shadow-md">4</div>
-                    <div class="mt-2 mb-4 text-emerald-600 text-3xl"><i class="fa-solid fa-rotate"></i></div>
-                    <h3 class="font-bold text-slate-900 text-lg mb-2">Return Next Week</h3>
-                    <p class="text-slate-600 text-sm">Track monthly savings feedback and maintain shared household routines.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Sustainability & Low-Carbon AI -->
-    <section id="sustainability" class="py-24 max-w-7xl mx-auto px-6">
-        <div class="bg-gradient-to-r from-forest-900 to-slate-900 rounded-3xl p-8 sm:p-14 text-white shadow-2xl relative overflow-hidden">
-            <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl font-800 pointer-events-none">
-                <i class="fa-solid fa-leaf"></i>
-            </div>
-
-            <div class="max-w-3xl space-y-6 relative z-10">
-                <span class="bg-emerald-500/20 text-mint-400 font-semibold px-4 py-1.5 rounded-full border border-emerald-500/30 text-xs tracking-wide uppercase">
-                    Environmental Commitment
-                </span>
-                
-                <h2 class="text-3xl sm:text-5xl font-800 leading-tight">
-                    Sustainable AI. No new fridge required.
-                </h2>
-                
-                <p class="text-slate-300 text-lg leading-relaxed">
-                    We believe smart kitchen technology shouldn't require expensive hardware upgrades or massive energy consumption. 
-                </p>
-
-                <div class="grid sm:grid-cols-2 gap-6 pt-4">
-                    <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl">
-                        <div class="text-mint-400 text-2xl mb-3"><i class="fa-solid fa-cloud"></i></div>
-                        <h4 class="font-bold text-white text-base mb-1">Montreal Green Hosting</h4>
-                        <p class="text-slate-400 text-sm">Prioritizing low-carbon regional data centers powered by renewable hydro electricity.</p>
-                    </div>
-
-                    <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl">
-                        <div class="text-mint-400 text-2xl mb-3"><i class="fa-solid fa-mobile-screen"></i></div>
-                        <h4 class="font-bold text-white text-base mb-1">On-Device Processing</h4>
-                        <p class="text-slate-400 text-sm">Use your existing smartphone and refrigerator. On-device scanning minimizes cloud computing overhead.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Pricing / Tiers Section -->
-    <section id="pricing" class="py-24 max-w-7xl mx-auto px-6">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <span class="text-emerald-600 font-bold text-sm tracking-widest uppercase bg-mint-50 px-3 py-1 rounded-lg">Accessible & Inclusive</span>
-            <h2 class="text-3xl sm:text-4xl font-800 text-slate-900 mt-3">Simple pricing that fits student budgets &amp; households</h2>
-            <p class="text-slate-600 text-lg mt-4">Income or household size should never block essential food management tools.</p>
-        </div>
-
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-            <!-- Free Tier -->
-            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
-                <div>
-                    <h3 class="font-bold text-slate-900 text-xl mb-1">Basic Tier</h3>
-                    <p class="text-slate-500 text-xs mb-4">Permanent free access for all Canadians</p>
-                    <div class="text-3xl font-800 text-slate-900 mb-4">$0 <span class="text-xs font-normal text-slate-500">/ forever</span></div>
-                    <ul class="space-y-2.5 text-xs text-slate-600">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Basic fridge &amp; pantry inventory</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Expiry alerts &amp; reminders</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Standard recipe database</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> English &amp; French bilingual support</li>
-                    </ul>
-                </div>
-                <a href="#download" class="mt-6 block text-center bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold py-2.5 rounded-xl text-xs transition">Get Started Free</a>
-            </div>
-
-            <!-- Pro Plan -->
-            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
-                <div>
-                    <h3 class="font-bold text-slate-900 text-xl mb-1">Pro Plan</h3>
-                    <p class="text-slate-500 text-xs mb-4">For advanced individual savings &amp; AI recipes</p>
-                    <div class="text-3xl font-800 text-slate-900 mb-4">$5.99 <span class="text-xs font-normal text-slate-500">CAD / mo</span></div>
-                    <ul class="space-y-2.5 text-xs text-slate-600">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Advanced AI recipe generation</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Smart grocery budget planner</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Receipt scanning &amp; OCR entry</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Recipe customization tools</li>
-                    </ul>
-                </div>
-                <a href="#download" class="mt-6 block text-center bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-xs transition">Choose Pro</a>
-            </div>
-
-            <!-- Family Plan -->
-            <div class="bg-slate-900 text-white p-6 rounded-3xl border border-slate-800 shadow-xl flex flex-col justify-between relative">
-                <div class="absolute -top-3 right-4 bg-mint-500 text-slate-950 font-bold text-[10px] px-2.5 py-0.5 rounded-full">POPULAR</div>
-                <div>
-                    <h3 class="font-bold text-white text-xl mb-1">Family Plan</h3>
-                    <p class="text-slate-400 text-xs mb-4">For roommates &amp; small households</p>
-                    <div class="text-3xl font-800 text-mint-400 mb-4">$7.99 <span class="text-xs font-normal text-slate-400">CAD / mo</span></div>
-                    <ul class="space-y-2.5 text-xs text-slate-300">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-mint-400"></i> Shared household fridge/pantry sync</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-mint-400"></i> Multi-user expiry alerts</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-mint-400"></i> Collaborative meal planning</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-mint-400"></i> Household savings dashboard</li>
-                    </ul>
-                </div>
-                <a href="#download" class="mt-6 block text-center bg-mint-500 hover:bg-emerald-500 text-slate-950 font-bold py-2.5 rounded-xl text-xs transition shadow-lg shadow-mint-500/20">Get Family Plan</a>
-            </div>
-
-            <!-- Institutional / Org Plan -->
-            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
-                <div>
-                    <h3 class="font-bold text-slate-900 text-xl mb-1">Institutional</h3>
-                    <p class="text-slate-500 text-xs mb-4">For campus residences &amp; housing</p>
-                    <div class="text-3xl font-800 text-slate-900 mb-4">$14.99 <span class="text-xs font-normal text-slate-500">CAD / mo</span></div>
-                    <ul class="space-y-2.5 text-xs text-slate-600">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Sponsored access for residences</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Student housing food programs</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Food waste impact reporting</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> Community program licenses</li>
-                    </ul>
-                </div>
-                <a href="#download" class="mt-6 block text-center bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold py-2.5 rounded-xl text-xs transition">Partner With Us</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Download CTA Section -->
-    <section id="download" class="py-24 bg-emerald-600 text-white text-center">
-        <div class="max-w-4xl mx-auto px-6 space-y-8">
-            <h2 class="text-3xl sm:text-5xl font-800 tracking-tight">Ready to stop food waste and save money?</h2>
-            <p class="text-emerald-100 text-lg max-w-2xl mx-auto">Download AskMaMa today on iOS and Android. Start your 6-month journey toward a more sustainable, budget-friendly kitchen.</p>
-            
-            <div class="flex flex-col sm:flex-row justify-center gap-4 pt-4">
-                <a href="#" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-8 py-4 rounded-2xl transition shadow-xl flex items-center justify-center gap-3 text-lg">
-                    <i class="fa-brands fa-apple text-2xl"></i> App Store (iOS)
-                </a>
-                <a href="#" class="bg-white hover:bg-slate-100 text-slate-900 font-bold px-8 py-4 rounded-2xl transition shadow-xl flex items-center justify-center gap-3 text-lg">
-                    <i class="fa-brands fa-google-play text-2xl text-emerald-600"></i> Google Play (Android)
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-400 py-16 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 mb-12">
-            <div class="space-y-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-bold">
-                        <i class="fa-solid fa-leaf"></i>
-                    </div>
-                    <span class="text-xl font-800 text-white">AskMaMa</span>
-                </div>
-                <p class="text-sm leading-relaxed">Sustainable today. Built for tomorrow. AI smart-kitchen and food-waste reduction platform based in Canada.</p>
-                <div class="flex items-center gap-2 text-xs text-emerald-400 font-medium bg-slate-800 px-3 py-1.5 rounded-lg w-fit">
-                    <i class="fa-solid fa-globe"></i> English &amp; Français (Bilingual Support)
-                </div>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Platform</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="#features" class="hover:text-white transition">Inventory &amp; Pantry</a></li>
-                    <li><a href="#features" class="hover:text-white transition">Expiry Reminders</a></li>
-                    <li><a href="#features" class="hover:text-white transition">AI Quick Recipes</a></li>
-                    <li><a href="#pricing" class="hover:text-white transition">Pricing Tiers</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Sustainability</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="#sustainability" class="hover:text-white transition">Low-Carbon Hosting (Montreal)</a></li>
-                    <li><a href="#sustainability" class="hover:text-white transition">No New Fridge Needed</a></li>
-                    <li><a href="#sustainability" class="hover:text-white transition">15% Waste Reduction Goal</a></li>
-                    <li><a href="#sustainability" class="hover:text-white transition">Privacy &amp; Data Protection</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Contact &amp; Legal</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="#" class="hover:text-white transition">support@askmama.ca</a></li>
-                    <li><a href="#" class="hover:text-white transition">Campus Partnerships</a></li>
-                    <li><a href="#" class="hover:text-white transition">Privacy Policy (Politique de confidentialité)</a></li>
-                    <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
-            <p>© 2026 AskMaMa Inc. All rights reserved. Made for Canada.</p>
-            <p class="mt-4 sm:mt-0">Project metrics and prices are internal targets validated against Canadian food audit data.</p>
-        </div>
-    </footer>
-
+<script>
+document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{
+  const y=b.dataset.b==='y';document.querySelectorAll('.toggle button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.price').forEach(p=>{const v=y?p.dataset.y:p.dataset.m;p.innerHTML=v+' <small>'+(v==='$0'?'forever':y?'/year':'/month')+'</small>'});
+  document.querySelectorAll('.save').forEach(s=>{s.textContent=y&&s.dataset.y?s.dataset.y:''});
+}));
+</script>
 </body>
 </html>
