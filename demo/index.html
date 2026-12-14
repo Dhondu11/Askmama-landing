@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Unbi7piFUyTjJaFrWuyCsoOlxkUHpPNDS8AT7+5cxvc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://cdn.jsdelivr.net; connect-src https://en.wikipedia.org; media-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Unbi7piFUyTjJaFrWuyCsoOlxkUHpPNDS8AT7+5cxvc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://upload.wikimedia.org https://cdn.jsdelivr.net; connect-src https://en.wikipedia.org; media-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="emoji.js"></script>
 <title>AskMaMa – app showcase v0.3.0</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap">
 <style>
 /* Layout: an iPhone-sized app shell (tab bar, large titles, bottom sheets) centred on a stage; full width on a real phone. */
 :root{
@@ -14,7 +14,7 @@
   --primary:#047466; --on-primary:#FFFFFF; --lime:#C9F96B; --hero:#10312D; --on-hero:#E7F5EF; --hero-muted:#9FC2B8;
   --good:#047466; --good-bg:#DDF3EA; --warn:#8A4B00; --warn-bg:#FDEBC8; --bad:#A5281B; --bad-bg:#FBDDD8;
   --frame:#0C1F1D; --stage:#D7E6DF; --scrim:rgba(8,26,24,.5);
-  --display:'Bricolage Grotesque','Noto Color Emoji',ui-rounded,system-ui,sans-serif; --body:'DM Sans','Noto Color Emoji',system-ui,-apple-system,sans-serif;
+  --display:'Bricolage Grotesque',ui-rounded,system-ui,sans-serif; --body:'DM Sans',system-ui,-apple-system,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#081A18; --surface:#102B28; --surface2:#143531; --ink:#E7F5EF; --muted:#9DB7B0; --line:#234640;
@@ -175,6 +175,7 @@ input[type=range]{width:100%;accent-color:var(--primary);margin:6px 0 0}
 .faq details{border-top:1px solid var(--line)}.faq details:first-child{border-top:0}
 #banner img.app{object-fit:cover}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html.win{--display:'Bricolage Grotesque','Noto Color Emoji',ui-rounded,system-ui,sans-serif;--body:'DM Sans','Noto Color Emoji',system-ui,-apple-system,sans-serif}
 </style>
 
 <div id="phone">
