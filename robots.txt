@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dhondu11.github.io/Askmama-landing/sitemap.xml
