@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-d94iWcAwqu88JNEUHhqTQAH3zS/ck8leipakH/sU6Bg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AskMaMa — AI Smart-Kitchen &amp; Food-Waste App for Canada</title>
 <meta name="description" content="AskMaMa tracks your fridge, freezer and pantry, warns you before food expires, and suggests recipes from what you already have. 682 recipes from 198 countries. Try the live demo.">
@@ -152,7 +154,7 @@ footer .brand img{width:44px;height:44px}
   <a class="brand" href="#top"><img src="assets/logo.png" alt="AskMaMa logo">AskMaMa</a>
   <ul><li><a href="#work">The app</a></li><li><a href="#what">What we do</a></li><li><a href="#ad">Watch</a></li><li><a href="#demo">Try it</a></li><li><a href="#pricing">Plans</a></li></ul>
   <a class="talk" href="#demo">Try the demo</a>
-  <button class="menu" aria-expanded="false" aria-controls="nav" onclick="const n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">Menu</button>
+  <button class="menu" aria-expanded="false" aria-controls="nav" id="menuBtn">Menu</button>
 </div></header>
 
 <section class="hero">
@@ -225,7 +227,7 @@ footer .brand img{width:44px;height:44px}
     <p class="lead rv">The real app, running right in your browser with sample data. Nothing you do here leaves your device.</p>
     <ol class="rv"><li>Open the expiry alert on Home</li><li>Filter recipes by what you have</li><li>Build a week’s plan and shopping list</li><li>Switch themes in Settings → Appearance</li></ol>
     <a class="arrow rv" style="margin-top:34px" href="demo/index.html" target="_blank" rel="noopener">Open full screen <span>↗</span></a></div>
-  <div class="device rv"><iframe src="demo/index.html" title="AskMaMa interactive demo" loading="lazy"></iframe></div>
+  <div class="device rv"><iframe src="demo/index.html" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-top-navigation-by-user-activation" referrerpolicy="no-referrer" title="AskMaMa interactive demo" loading="lazy"></iframe></div>
 </div></section>
 
 <section id="privacy"><div class="wrap">
@@ -285,6 +287,7 @@ document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click
   document.querySelectorAll('.price').forEach(p=>{const v=y?p.dataset.y:p.dataset.m;p.innerHTML=v+' <small>'+(v==='$0'?'forever':y?'/year':'/month')+'</small>'});
   document.querySelectorAll('.save').forEach(s=>{s.textContent=y&&s.dataset.y?s.dataset.y:''});
 }));
+document.getElementById('menuBtn').addEventListener('click',function(){const n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))});
 </script>
 </body>
 </html>
